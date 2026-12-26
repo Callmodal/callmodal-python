@@ -1,0 +1,89 @@
+# Manual release of `callmodal` to PyPI. Started only by hand (Actions -> release -> Run workflow).
+# `dry_run` is on by default: everything runs except the upload. There is no registry token: PyPI trusts this
+# workflow file through OIDC (trusted publishing), and only the publish job, which runs no repository code, holds
+# `id-token: write`. One-time setup on PyPI: a trusted publisher for project `callmodal`, this repository, workflow
+# `release.yml`, environment `pypi`.
+name: release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to release; must equal the version in pyproject.toml
+        type: string
+        required: true
+      dry_run:
+        description: Build, test and check only; upload nothing
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and test callmodal
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.3.3
+        with:
+          python-version: "3.12"
+      - name: Requested version matches the manifest
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          declared="$(uv version --short)"
+          if [[ "$VERSION" != "$declared" ]]; then
+            echo "::error::requested ${VERSION}, pyproject.toml says ${declared}"
+            exit 1
+          fi
+      - name: A real publish runs from main
+        if: ${{ !inputs.dry_run && github.ref != 'refs/heads/main' }}
+        run: |
+          echo "::error::publish from main, not ${GITHUB_REF}"
+          exit 1
+      - name: Install
+        run: uv sync
+      - name: Every API operation has a method
+        run: uv run python scripts/api_coverage.py
+      - name: Tests
+        run: uv run pytest
+      - name: Build wheel and sdist
+        run: uv build --out-dir dist
+      - name: Metadata and long description render on PyPI
+        run: uvx twine@7.0.0 check --strict dist/*.whl dist/*.tar.gz
+      - name: The wheel installs and imports
+        run: uv run --isolated --no-project --with dist/*.whl python -c "import callmodal; print(callmodal.__version__)"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: |
+            dist/*.whl
+            dist/*.tar.gz
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Publish callmodal to PyPI
+    needs: build
+    if: ${{ !inputs.dry_run }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: dist
+          path: dist
+      - name: Publish (trusted publishing)
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist

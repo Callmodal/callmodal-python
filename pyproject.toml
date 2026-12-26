@@ -1,0 +1,82 @@
+[project]
+name = "callmodal"
+version = "0.1.1"
+description = "Official Python SDK for the CallModal voice AI platform (sync and async clients)"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = [
+    "httpx>=0.27",
+    "pydantic>=2.9",
+    "typing-extensions>=4.7",
+]
+keywords = [
+    "callmodal",
+    "voice-ai",
+    "voice-agent",
+    "phone-agent",
+    "ai-phone-calls",
+    "conversational-ai",
+    "telephony",
+    "sms",
+    "webhooks",
+    "api-client",
+    "sdk",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: AsyncIO",
+    "Framework :: Pydantic :: 2",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Communications :: Telephony",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://callmodal.com"
+Documentation = "https://docs.callmodal.com/sdks/python/"
+Changelog = "https://docs.callmodal.com/changelog/"
+Repository = "https://github.com/Callmodal/callmodal-python"
+Issues = "https://github.com/Callmodal/callmodal-python/issues"
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-asyncio>=0.24", "respx>=0.21"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = ["--import-mode=importlib", "--strict-markers", "--strict-config"]
+testpaths = ["tests"]
+pythonpath = ["tests/support"]
+
+[build-system]
+requires = ["uv_build>=0.12.17,<0.13.0"]
+build-backend = "uv_build"
+
+# The source distribution also carries the runnable examples and the release notes.
+[tool.uv.build-backend]
+source-include = ["examples/*.py", "CHANGELOG.md"]
+
+# The SDK supports Python 3.10+, so lint it for that target (the workspace targets 3.12).
+[tool.ruff]
+target-version = "py310"
+
+[tool.ruff.lint.extend-per-file-ignores]
+# The client constructors and request methods mirror the public signature of specs/26 §2.2 (and httpx).
+"src/callmodal/_client.py" = ["PLR0913", "PLR0917"]
+"src/callmodal/_errors.py" = ["PLR0913"]
+# Resource methods name their parameters after the API fields and query parameters (`format`, `id`).
+"src/callmodal/resources/**" = ["A002"]
+# Seeded RNGs make backoff deterministic in tests; respx side effects take (and may ignore) the request.
+"tests/**" = ["S311", "TRY003", "ARG005"]
+# Standalone programs, not packages.
+"examples/**" = ["INP001"]
+"scripts/**" = ["INP001", "T20"]
