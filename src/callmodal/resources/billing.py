@@ -1,4 +1,4 @@
-"""``client.billing``: credits, invoices, plans and subscriptions (specs/26 §2.2; specs/21).
+"""``client.billing``: credits, invoices, plans and subscriptions.
 
 Method names are the operationIds minus ``billing_``.
 """

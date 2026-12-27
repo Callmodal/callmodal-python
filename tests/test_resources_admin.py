@@ -1,5 +1,5 @@
 """``client.billing``, ``client.org``, ``client.api_keys``, ``client.analytics``, ``client.usage``,
-``client.analysis`` (specs/26 §2.2): behaviour the generic route test does not see.
+``client.analysis``: behaviour the generic route test does not see.
 """
 
 from __future__ import annotations

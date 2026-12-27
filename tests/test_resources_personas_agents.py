@@ -1,4 +1,4 @@
-"""``client.personas`` and ``client.agents`` (envelope endpoints, specs/26 §2.2): unwrapping, cursor pages."""
+"""``client.personas`` and ``client.agents`` (envelope endpoints): unwrapping, cursor pages."""
 
 from __future__ import annotations
 

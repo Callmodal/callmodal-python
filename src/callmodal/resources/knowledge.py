@@ -1,5 +1,4 @@
-"""``client.knowledge``: knowledge bases, their documents, and the legacy vector stores (specs/26 §2.2;
-specs/14).
+"""``client.knowledge``: knowledge bases, their documents, and the legacy vector stores.
 """
 
 from __future__ import annotations

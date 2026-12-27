@@ -1,5 +1,4 @@
-"""``client.org``: the org, its members, invitations, secrets, settings, SSO, LLM provider and sub-accounts
-(specs/26 §2.2; specs/04).
+"""``client.org``: the org, its members, invitations, secrets, settings, SSO, LLM provider and sub-accounts.
 """
 
 from __future__ import annotations

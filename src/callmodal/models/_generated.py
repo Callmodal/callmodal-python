@@ -232,7 +232,7 @@ class AgentKeyRequestCreate(BaseModel):
     requested_scopes: Annotated[
         list[str],
         Field(
-            description="Scopes the key should hold (specs/04 §2.3), excluding `*`, `billing:read`, `billing:write`, and `api_keys:write`.",
+            description="Scopes the key should hold, excluding `*`, `billing:read`, `billing:write`, and `api_keys:write`.",
             max_length=50,
             min_length=1,
             title="Requested Scopes",
@@ -434,7 +434,7 @@ class ApiKeyCreate(BaseModel):
     scopes: Annotated[
         list[str] | None,
         Field(
-            description='Scopes of the new key (specs/04 §2.3); each must be one the caller holds. A list containing "*" is stored as ["*"].',
+            description='Scopes of the new key; each must be one the caller holds. A list containing "*" is stored as ["*"].',
             max_length=50,
             min_length=1,
             title="Scopes",
@@ -561,7 +561,7 @@ class AuditLogView(BaseModel):
     action: Annotated[
         str,
         Field(
-            description="One of the actions of specs/04 §13, e.g. `api_key.create`.",
+            description="One of the audited actions, e.g. `api_key.create`.",
             title="Action",
         ),
     ]
@@ -779,7 +779,7 @@ class StatusWebhook(RootModel[str]):
     root: Annotated[
         str,
         Field(
-            description="Batch phase webhooks (specs/19 §6).",
+            description="Batch phase webhooks.",
             max_length=2048,
             title="Status Webhook",
         ),
@@ -3716,7 +3716,7 @@ class LiveEventWebhook(BaseModel):
     ]
     category: Annotated[
         Category,
-        Field(description="The call event category (specs/19 §2).", title="Category"),
+        Field(description="The call event category.", title="Category"),
     ]
     created_at: Annotated[
         str,
@@ -3725,7 +3725,7 @@ class LiveEventWebhook(BaseModel):
     data: Annotated[
         dict[str, JsonValue],
         Field(
-            description="The event's data (specs/19 §2 lists the keys per type).",
+            description="The event's data.",
             title="Data",
         ),
     ]
@@ -4565,7 +4565,7 @@ class PathwayCreate(BaseModel):
     edges: Annotated[
         list[dict[str, JsonValue]] | None,
         Field(
-            description="Every edge of the graph (specs/11 §3.3); replaces the stored array.",
+            description="Every edge of the graph; replaces the stored array.",
             title="Edges",
         ),
     ] = None
@@ -4576,7 +4576,7 @@ class PathwayCreate(BaseModel):
     global_config: Annotated[
         dict[str, JsonValue] | None,
         Field(
-            description="Graph-wide settings (specs/11 §3.4); replaces the stored object.",
+            description="Graph-wide settings; replaces the stored object.",
             title="Global Config",
         ),
     ] = None
@@ -4592,7 +4592,7 @@ class PathwayCreate(BaseModel):
     nodes: Annotated[
         list[dict[str, JsonValue]] | None,
         Field(
-            description="Every node of the graph (specs/11 §3.1); replaces the stored array.",
+            description="Every node of the graph; replaces the stored array.",
             title="Nodes",
         ),
     ] = None
@@ -4695,7 +4695,7 @@ class PathwayUpdate(BaseModel):
     edges: Annotated[
         list[dict[str, JsonValue]] | None,
         Field(
-            description="Every edge of the graph (specs/11 §3.3); replaces the stored array.",
+            description="Every edge of the graph; replaces the stored array.",
             title="Edges",
         ),
     ] = None
@@ -4713,7 +4713,7 @@ class PathwayUpdate(BaseModel):
     global_config: Annotated[
         dict[str, JsonValue] | None,
         Field(
-            description="Graph-wide settings (specs/11 §3.4); replaces the stored object.",
+            description="Graph-wide settings; replaces the stored object.",
             title="Global Config",
         ),
     ] = None
@@ -4724,7 +4724,7 @@ class PathwayUpdate(BaseModel):
     nodes: Annotated[
         list[dict[str, JsonValue]] | None,
         Field(
-            description="Every node of the graph (specs/11 §3.1); replaces the stored array.",
+            description="Every node of the graph; replaces the stored array.",
             title="Nodes",
         ),
     ] = None
@@ -4739,14 +4739,14 @@ class PathwayValidate(BaseModel):
     edges: Annotated[
         list[dict[str, JsonValue]] | None,
         Field(
-            description="Every edge of the graph (specs/11 §3.3); replaces the stored array.",
+            description="Every edge of the graph; replaces the stored array.",
             title="Edges",
         ),
     ] = None
     global_config: Annotated[
         dict[str, JsonValue] | None,
         Field(
-            description="Graph-wide settings (specs/11 §3.4); replaces the stored object.",
+            description="Graph-wide settings; replaces the stored object.",
             title="Global Config",
         ),
     ] = None
@@ -4754,7 +4754,7 @@ class PathwayValidate(BaseModel):
     nodes: Annotated[
         list[dict[str, JsonValue]] | None,
         Field(
-            description="Every node of the graph (specs/11 §3.1); replaces the stored array.",
+            description="Every node of the graph; replaces the stored array.",
             title="Nodes",
         ),
     ] = None
@@ -4831,7 +4831,7 @@ class PersonaUpdate(BaseModel):
     config: Annotated[
         dict[str, Any] | None,
         Field(
-            description="A PersonaConfig object (specs/20 §3.1): `name` and `runner` are required.",
+            description="A PersonaConfig object: `name` and `runner` are required.",
             title="Config",
         ),
     ] = None
@@ -5041,7 +5041,7 @@ class PublishBody(BaseModel):
     run_regression: Annotated[
         bool | None,
         Field(
-            description="Run the regression suite before publishing (specs/12 §4 step 2); false never skips a suite whose run_on_publish is set.",
+            description="Run the regression suite before publishing; false never skips a suite whose run_on_publish is set.",
             title="Run Regression",
         ),
     ] = None
@@ -7616,7 +7616,7 @@ class WebhookAttempt(BaseModel):
     error: Annotated[
         str | None,
         Field(
-            description="Delivery error code (specs/19 §8), `null` on success.",
+            description="Delivery error code, `null` on success.",
             title="Error",
         ),
     ]
@@ -7819,7 +7819,7 @@ class WebhookTestResult(BaseModel):
     error: Annotated[
         str | None,
         Field(
-            description="Delivery error code (specs/19 §8), `null` on success.",
+            description="Delivery error code, `null` on success.",
             title="Error",
         ),
     ]
@@ -8067,7 +8067,7 @@ class WidgetMessageCreate(BaseModel):
     metadata: Annotated[
         dict[str, JsonValue] | None,
         Field(
-            description="Unsigned visitor data, stored as thread metadata only (§5.3).",
+            description="Unsigned visitor data, stored as thread metadata only.",
             title="Metadata",
         ),
     ] = None
@@ -8108,7 +8108,7 @@ class UserToken(RootModel[str]):
     root: Annotated[
         str,
         Field(
-            description="HS256 JWT the host page signed with the widget identity secret (§5.3).",
+            description="HS256 JWT the host page signed with the widget identity secret.",
             max_length=4096,
             title="User Token",
         ),
@@ -8147,7 +8147,7 @@ class WidgetSessionCreate(BaseModel):
     user_token: Annotated[
         UserToken | None,
         Field(
-            description="HS256 JWT the host page signed with the widget identity secret (§5.3).",
+            description="HS256 JWT the host page signed with the widget identity secret.",
             title="User Token",
         ),
     ] = None
@@ -8307,7 +8307,7 @@ class WidgetView(BaseModel):
     identity_secret_set: Annotated[
         bool,
         Field(
-            description="Whether an identity secret exists (specs/22 §5.3).",
+            description="Whether an identity secret exists.",
             title="Identity Secret Set",
         ),
     ]
@@ -8517,7 +8517,7 @@ class AgentVersionCreate(BaseModel):
     call_settings: Annotated[
         dict[str, Any] | None,
         Field(
-            description="Send Call defaults (specs/20 §4.1 names); request fields win.",
+            description="Send Call defaults; request fields win.",
             title="Call Settings",
         ),
     ] = None
@@ -8858,7 +8858,7 @@ class CallListItem(BaseModel):
     end_reason: Annotated[
         str | None,
         Field(
-            description="Why the call ended (specs/05 §9); `null` while active.",
+            description="Why the call ended; `null` while active.",
             title="End Reason",
         ),
     ]
@@ -10178,7 +10178,7 @@ class ImportBody(BaseModel):
     nodes: Annotated[
         list[dict[str, JsonValue]],
         Field(
-            description="Every node; compat node type aliases are accepted (specs/11 §3.3).",
+            description="Every node; compat node type aliases are accepted.",
             title="Nodes",
         ),
     ]
@@ -10217,7 +10217,7 @@ class InboundSmsRequest(BaseModel):
     sms_config: Annotated[
         dict[str, JsonValue] | None,
         Field(
-            description="Any subset of SmsNumberConfig (specs/21 §3) merged at the top level (`null` clears a key); `enabled` here makes the agent answer inbound SMS. `ten_dlc_campaign_id` and `tollfree_verification` cannot be set.",
+            description="Any subset of SmsNumberConfig merged at the top level (`null` clears a key); `enabled` here makes the agent answer inbound SMS. `ten_dlc_campaign_id` and `tollfree_verification` cannot be set.",
             title="Sms Config",
         ),
     ] = None
@@ -10399,7 +10399,7 @@ class MeView(BaseModel):
     permissions: Annotated[
         list[str],
         Field(
-            description="Held permissions (specs/04 §3.3), sorted; API keys with '*' hold every permission that is not session-only, other keys none.",
+            description="Held permissions, sorted; API keys with '*' hold every permission that is not session-only, other keys none.",
             title="Permissions",
         ),
     ]
@@ -10463,7 +10463,7 @@ class NumberPoolCreate(BaseModel):
     strategy: Annotated[
         Strategy | None,
         Field(
-            description="How a call picks its caller ID among the members (specs/16 §6.3).",
+            description="How a call picks its caller ID among the members.",
             title="Strategy",
         ),
     ] = Strategy.round_robin
@@ -10516,7 +10516,7 @@ class NumberPoolPatch(BaseModel):
     strategy: Annotated[
         Strategy | None,
         Field(
-            description="How a call picks its caller ID among the members (specs/16 §6.3).",
+            description="How a call picks its caller ID among the members.",
             title="Strategy",
         ),
     ] = Strategy.round_robin
@@ -10926,7 +10926,7 @@ class OrgView(BaseModel):
     retention_days: Annotated[int, Field(title="Retention Days")]
     settings: Annotated[
         OrgSettings,
-        Field(description="Every org setting, defaults filled (specs/04 §7)."),
+        Field(description="Every org setting, defaults filled."),
     ]
     slug: Annotated[str, Field(title="Slug")]
     status: Annotated[str, Field(title="Status")]
@@ -11134,7 +11134,7 @@ class PersonaCreate(BaseModel):
     config: Annotated[
         dict[str, Any],
         Field(
-            description="A PersonaConfig object (specs/20 §3.1): `name` and `runner` are required.",
+            description="A PersonaConfig object: `name` and `runner` are required.",
             title="Config",
         ),
     ]
@@ -11211,7 +11211,7 @@ class RunDetail(BaseModel):
     publish: Annotated[
         dict[str, JsonValue] | None,
         Field(
-            description="The publish a regression run belongs to and its outcome (specs/12 §4).",
+            description="The publish a regression run belongs to and its outcome.",
             title="Publish",
         ),
     ] = None
@@ -11231,7 +11231,7 @@ class RunListItem(BaseModel):
     publish: Annotated[
         dict[str, JsonValue] | None,
         Field(
-            description="The publish a regression run belongs to and its outcome (specs/12 §4).",
+            description="The publish a regression run belongs to and its outcome.",
             title="Publish",
         ),
     ] = None
@@ -11897,7 +11897,7 @@ class WidgetCreate(BaseModel):
     ] = None
     config: Annotated[
         WidgetConfig | None,
-        Field(description="A WidgetConfig (specs/22 §3); a sent config replaces the stored one whole."),
+        Field(description="A WidgetConfig; a sent config replaces the stored one whole."),
     ] = None
     messages_per_minute: Annotated[
         int | None,
@@ -11981,7 +11981,7 @@ class WidgetUpdate(BaseModel):
     ] = None
     config: Annotated[
         WidgetConfig | None,
-        Field(description="A WidgetConfig (specs/22 §3); a sent config replaces the stored one whole."),
+        Field(description="A WidgetConfig; a sent config replaces the stored one whole."),
     ] = None
     messages_per_minute: Annotated[
         MessagesPerMinute | None,
@@ -12173,7 +12173,7 @@ class CallObject(BaseModel):
     end_reason: Annotated[
         str | None,
         Field(
-            description="Why the call ended (specs/05 §9); `null` while active.",
+            description="Why the call ended; `null` while active.",
             title="End Reason",
         ),
     ]
@@ -12464,7 +12464,7 @@ class EnvelopeEventWebhook(BaseModel):
     data: Annotated[
         CallObject | LiveEventWebhook | BatchStatusWebhook | dict[str, JsonValue],
         Field(
-            description="The Call Object for `call.completed`, the live event body for other call events, the batch status body for `batch.*` events, else the event's own `data` (specs/19 §2).",
+            description="The Call Object for `call.completed`, the live event body for other call events, the batch status body for `batch.*` events, else the event's own `data`.",
             title="Data",
         ),
     ]
@@ -12477,7 +12477,7 @@ class EnvelopeEventWebhook(BaseModel):
         ),
     ]
     org_id: Annotated[UUID, Field(title="Org Id")]
-    type: Annotated[EventType, Field(description="The event type (specs/19 §2).")]
+    type: Annotated[EventType, Field(description="The event type.")]
 
 
 class EvalSetupCreate(BaseModel):
@@ -12853,7 +12853,7 @@ class SendCallRequest(BaseModel):
     language: Annotated[
         str | None,
         Field(
-            description="STT/TTS language code (specs/08 §5).",
+            description="STT/TTS language code.",
             examples=["en-US"],
             max_length=32,
             min_length=1,
@@ -13298,7 +13298,7 @@ class BatchCreateRequest(BaseModel):
     schedule: BatchSchedule | None = None
     status_webhook: Annotated[
         StatusWebhook | None,
-        Field(description="Batch phase webhooks (specs/19 §6).", title="Status Webhook"),
+        Field(description="Batch phase webhooks.", title="Status Webhook"),
     ] = None
     test_mode: Annotated[
         bool | None,

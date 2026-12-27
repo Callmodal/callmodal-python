@@ -1,4 +1,4 @@
-"""Cursor pagination across three pages (specs/26 §2.2, §9; specs/31 §2)."""
+"""Cursor pagination across three pages."""
 
 from __future__ import annotations
 

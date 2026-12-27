@@ -1,4 +1,4 @@
-"""The operationId registry behind the coverage contract (specs/26 §8)."""
+"""The operationId registry behind the coverage contract."""
 
 from __future__ import annotations
 

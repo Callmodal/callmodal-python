@@ -1,4 +1,4 @@
-"""``client.api_keys``: API keys and agent onboarding key requests (specs/26 §2.2; specs/04)."""
+"""``client.api_keys``: API keys and agent onboarding key requests."""
 
 from __future__ import annotations
 

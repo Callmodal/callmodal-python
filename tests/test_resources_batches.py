@@ -1,4 +1,4 @@
-"""``client.batches`` behaviour (specs/26 §2.2; specs/11): CSV multipart uploads, optional stop bodies."""
+"""``client.batches`` behaviour: CSV multipart uploads, optional stop bodies."""
 
 from __future__ import annotations
 

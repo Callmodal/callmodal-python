@@ -1,5 +1,4 @@
-"""``client.sms``: SMS conversations, 10DLC registration, toll-free verification and WhatsApp
-(specs/26 §2.2; specs/21).
+"""``client.sms``: SMS conversations, 10DLC registration, toll-free verification and WhatsApp.
 """
 
 from __future__ import annotations

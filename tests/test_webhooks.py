@@ -1,4 +1,4 @@
-"""Webhook verification against the shared vectors (specs/26 §2.2, §8; specs/19 §8)."""
+"""Webhook verification against the shared vectors."""
 
 from __future__ import annotations
 

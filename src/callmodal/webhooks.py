@@ -1,4 +1,4 @@
-"""Webhook signature verification and signing (specs/19 §8, specs/26 §2.2).
+"""Webhook signature verification and signing.
 
 ``X-CM-Signature: t=<unix>,v1=<hex HMAC-SHA256(secret, "<t>." + raw body)>[,v1=...]`` carries one ``v1``
 per active secret during a rotation; any match is accepted when ``t`` is within ``tolerance_s`` of now.

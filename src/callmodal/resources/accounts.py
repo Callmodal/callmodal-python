@@ -1,4 +1,4 @@
-"""``client.accounts``: bring-your-own Telnyx accounts (specs/26 §2.2; specs/16)."""
+"""``client.accounts``: bring-your-own Telnyx accounts."""
 
 from __future__ import annotations
 

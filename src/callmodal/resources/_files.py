@@ -1,4 +1,4 @@
-"""Multipart helpers of the upload operations (specs/26 §2.2).
+"""Multipart helpers of the upload operations.
 
 A file argument is raw bytes, a binary file object, a filesystem path, or a ``(filename, content)`` /
 ``(filename, content, content_type)`` tuple; operations taking several files also accept a list of them.

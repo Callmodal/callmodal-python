@@ -1,4 +1,4 @@
-"""``client.health``: liveness of the public API (specs/26 §2.2)."""
+"""``client.health``: liveness of the public API."""
 
 from __future__ import annotations
 

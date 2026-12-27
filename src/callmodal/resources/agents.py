@@ -1,4 +1,4 @@
-"""``client.agents``: agents, their versions and experiments (specs/26 §2.2; specs/12)."""
+"""``client.agents``: agents, their versions and experiments."""
 
 from __future__ import annotations
 

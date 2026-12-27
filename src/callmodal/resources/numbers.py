@@ -1,5 +1,4 @@
-"""``client.numbers``: buying numbers, number pools, SIP trunks and inbound number configuration
-(specs/26 §2.2; specs/16).
+"""``client.numbers``: buying numbers, number pools, SIP trunks and inbound number configuration.
 """
 
 from __future__ import annotations

@@ -1,4 +1,4 @@
-"""``client.compliance.dnc`` (specs/26 §2.2; specs/23): path quoting, CSV import and export."""
+"""``client.compliance.dnc``: path quoting, CSV import and export."""
 
 from __future__ import annotations
 

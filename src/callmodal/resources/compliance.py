@@ -1,4 +1,4 @@
-"""``client.compliance``: the org's do-not-call list (specs/26 §2.2; specs/23)."""
+"""``client.compliance``: the org's do-not-call list."""
 
 from __future__ import annotations
 

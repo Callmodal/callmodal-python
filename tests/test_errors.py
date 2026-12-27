@@ -1,4 +1,4 @@
-"""Typed errors for both error envelopes (specs/26 §2.2, specs/31 §1)."""
+"""Typed errors for both error envelopes."""
 
 from __future__ import annotations
 

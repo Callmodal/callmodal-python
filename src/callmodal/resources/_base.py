@@ -1,4 +1,4 @@
-"""Plumbing shared by every resource class (specs/26 §2.2).
+"""Plumbing shared by every resource class.
 
 A resource module describes each operation once, as a flavour-free builder returning a :class:`Req` (one
 request plus the parser of its 2xx answer) or a :class:`PageReq` (an envelope cursor list). The sync and async
@@ -84,7 +84,7 @@ class Req(Generic[T]):
 
 @dataclass(frozen=True)
 class PageReq(Generic[T]):
-    """The first page of an envelope cursor list (specs/31 §2) and the type of its items."""
+    """The first page of an envelope cursor list and the type of its items."""
 
     path: str
     item_type: type[T]
@@ -135,7 +135,7 @@ def model(cls: type[M]) -> Callable[[httpx.Response], M]:
 
 
 def data(cls: type[M]) -> Callable[[httpx.Response], M]:
-    """Parse ``data`` of an envelope body (specs/31 §1) as ``cls``."""
+    """Parse ``data`` of an envelope body as ``cls``."""
 
     def parse(response: httpx.Response) -> M:
         return cls.model_validate(unwrap_envelope(_json(response)))

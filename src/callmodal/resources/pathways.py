@@ -1,4 +1,4 @@
-"""``client.pathways``: Conversational Pathways, folders, versions, tests (specs/26 §2.2; specs/09)."""
+"""``client.pathways``: Conversational Pathways, folders, versions, tests."""
 
 from __future__ import annotations
 

@@ -1,8 +1,8 @@
 """API coverage check: the SDK's ``@operation`` methods against the public OpenAPI document (stdlib only).
 
-    python sdks/python/scripts/api_coverage.py               # summary; exit 1 on any gap
-    python sdks/python/scripts/api_coverage.py --markdown    # per-tag table plus the gap lists
-    python sdks/python/scripts/api_coverage.py --openapi X   # another document
+    python scripts/api_coverage.py               # summary; exit 1 on any gap
+    python scripts/api_coverage.py --markdown    # per-tag table plus the gap lists
+    python scripts/api_coverage.py --openapi X   # another document
 
 A gap is an operationId without a sync or without an async method, or a decorated method whose operationId the
 document does not have. The sources are parsed, not imported; ``tests/test_operation_coverage.py`` proves at

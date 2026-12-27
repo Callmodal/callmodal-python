@@ -70,7 +70,7 @@ source-include = ["examples/*.py", "CHANGELOG.md"]
 target-version = "py310"
 
 [tool.ruff.lint.extend-per-file-ignores]
-# The client constructors and request methods mirror the public signature of specs/26 §2.2 (and httpx).
+# The client constructors and request methods mirror the documented public signature (and httpx).
 "src/callmodal/_client.py" = ["PLR0913", "PLR0917"]
 "src/callmodal/_errors.py" = ["PLR0913"]
 # Resource methods name their parameters after the API fields and query parameters (`format`, `id`).

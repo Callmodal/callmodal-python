@@ -1,4 +1,4 @@
-"""The operationId registry behind the SDK coverage contract test (specs/26 §8).
+"""The operationId registry behind the SDK coverage contract test.
 
 Every resource method carries ``@operation("<operationId>")``. The sync and async twins of one method share an
 operationId, so the registry is keyed by ``(operation_id, flavour)`` with flavour ``"sync"`` or ``"async"``

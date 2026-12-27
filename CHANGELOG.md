@@ -10,11 +10,11 @@
 
 ## 0.1.0 (2026-12-21)
 
-First release of the `callmodal` Python SDK (specs/26 §2).
+First release of the `callmodal` Python SDK.
 
 - Sync `CallModal` and asyncio `AsyncCallModal` clients: API key and base URL from the environment, `org_id`
   for sub-accounts, automatic `Idempotency-Key` on POSTs, retries with exponential backoff and `Retry-After`,
-  typed errors for every status of the error catalog (specs/31).
+  typed errors for every status of the error catalog.
 - Pydantic v2 models generated from `openapi/openapi.json` (`callmodal.models`), drift-checked in CI.
 - Resources covering all 312 operations of the public API, each with a sync and an async method: calls, batches,
   pathways, personas, agents, tools, knowledge, voices, numbers, accounts, sms, widgets, memory, contacts,

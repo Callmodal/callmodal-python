@@ -1,4 +1,4 @@
-"""Every operationId of the public OpenAPI document is reachable from both SDK clients (specs/26 §8).
+"""Every operationId of the public OpenAPI document is reachable from both SDK clients.
 
 Both directions: each operation of ``paths`` has a method on ``CallModal`` and on ``AsyncCallModal``, and each
 operationId the SDK registers exists in the document, bound to exactly one sync and one async method.

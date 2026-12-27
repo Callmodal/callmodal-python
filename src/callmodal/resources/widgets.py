@@ -1,5 +1,4 @@
-"""``client.widgets``: web chat and voice widgets, their threads, and the visitor API (specs/26 §2.2;
-specs/22).
+"""``client.widgets``: web chat and voice widgets, their threads, and the visitor API.
 """
 
 from __future__ import annotations

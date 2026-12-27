@@ -1,5 +1,4 @@
-"""``client.webhooks``: webhook endpoints, deliveries, signing secret and the org event stream (specs/26
-§2.2; specs/19).
+"""``client.webhooks``: webhook endpoints, deliveries, signing secret and the org event stream.
 
 The signature helpers live in the top-level :mod:`callmodal.webhooks` module, not here.
 """
@@ -141,7 +140,7 @@ class WebhookEndpoints(SyncResource):
     def create(
         self, *, idempotency_key: str | None = None, timeout: Timeout = None, **body: Any
     ) -> WebhookEndpointView:
-        """Add an endpoint that receives the org's events (envelope format, specs/19 §7)."""
+        """Add an endpoint that receives the org's events (envelope format)."""
         return self._call(_webhooks_endpoints_create(body), idempotency_key, timeout)
 
     @operation("webhooks_endpoints_delete")
@@ -178,7 +177,7 @@ class AsyncWebhookEndpoints(AsyncResource):
     async def create(
         self, *, idempotency_key: str | None = None, timeout: Timeout = None, **body: Any
     ) -> WebhookEndpointView:
-        """Add an endpoint that receives the org's events (envelope format, specs/19 §7)."""
+        """Add an endpoint that receives the org's events (envelope format)."""
         return await self._call(_webhooks_endpoints_create(body), idempotency_key, timeout)
 
     @operation("webhooks_endpoints_delete")
@@ -256,7 +255,7 @@ class Webhooks(SyncResource):
 
     @operation("webhooks_event_types_list")
     def event_types_list(self, *, timeout: Timeout = None) -> builtins.list[WebhookEventType]:
-        """Every event type an endpoint can subscribe to (specs/19 §2), in catalog order."""
+        """Every event type an endpoint can subscribe to, in catalog order."""
         return self._call(_webhooks_event_types_list(), timeout=timeout)
 
     @operation("webhooks_signing_secret_get")
@@ -308,7 +307,7 @@ class AsyncWebhooks(AsyncResource):
 
     @operation("webhooks_event_types_list")
     async def event_types_list(self, *, timeout: Timeout = None) -> builtins.list[WebhookEventType]:
-        """Every event type an endpoint can subscribe to (specs/19 §2), in catalog order."""
+        """Every event type an endpoint can subscribe to, in catalog order."""
         return await self._call(_webhooks_event_types_list(), timeout=timeout)
 
     @operation("webhooks_signing_secret_get")

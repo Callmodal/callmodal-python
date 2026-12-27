@@ -1,4 +1,4 @@
-"""Multipart helpers (specs/26 §2.2): file parts, default names, content types, plain-text form fields."""
+"""Multipart helpers: file parts, default names, content types, plain-text form fields."""
 
 from __future__ import annotations
 

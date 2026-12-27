@@ -1,4 +1,4 @@
-"""``client.calls`` behaviour (specs/26 §2.2): bodies, headers, the legacy list, transcripts, export, SSE."""
+"""``client.calls`` behaviour: bodies, headers, the legacy list, transcripts, export, SSE."""
 
 from __future__ import annotations
 

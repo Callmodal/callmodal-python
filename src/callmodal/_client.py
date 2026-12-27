@@ -1,4 +1,4 @@
-"""Sync and async base clients (specs/26 §2.2).
+"""Sync and async base clients.
 
 Auth headers, retries, idempotency keys, error mapping, cursor pagination and SSE streams.
 
@@ -407,7 +407,7 @@ class SyncAPIClient(_BaseClient):
     def get_page(
         self, path: str, *, item_type: type[Any] | None = None, params: Mapping[str, Any] | None = None
     ) -> SyncCursorPage[Any]:
-        """The first page of an envelope cursor list (specs/31 §2); iterate it to walk every page."""
+        """The first page of an envelope cursor list; iterate it to walk every page."""
 
         def fetch(page_params: dict[str, Any]) -> Any:
             return self.request("GET", path, params=page_params)
@@ -611,7 +611,7 @@ class AsyncAPIClient(_BaseClient):
     async def get_page(
         self, path: str, *, item_type: type[Any] | None = None, params: Mapping[str, Any] | None = None
     ) -> AsyncCursorPage[Any]:
-        """The first page of an envelope cursor list (specs/31 §2); ``async for`` walks every page."""
+        """The first page of an envelope cursor list; ``async for`` walks every page."""
 
         async def fetch(page_params: dict[str, Any]) -> Any:
             return await self.request("GET", path, params=page_params)

@@ -1,4 +1,4 @@
-"""``client.pathways`` behaviour (specs/26 §2.2; specs/09): sub-resources, ``import_``, int paths, bodies."""
+"""``client.pathways`` behaviour: sub-resources, ``import_``, int paths, bodies."""
 
 from __future__ import annotations
 

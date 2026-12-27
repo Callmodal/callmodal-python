@@ -1,4 +1,4 @@
-"""``client.audit_logs``: the org's audit trail (specs/26 §2.2; specs/04)."""
+"""``client.audit_logs``: the org's audit trail."""
 
 from __future__ import annotations
 

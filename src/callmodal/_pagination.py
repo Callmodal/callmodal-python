@@ -1,4 +1,4 @@
-"""Cursor pages of envelope list endpoints (specs/31 §2) and the legacy call list.
+"""Cursor pages of envelope list endpoints and the legacy call list.
 
 A list body is ``{"data": [...], "errors": null, "pagination": {"next_cursor": ..., "has_more": bool}}``.
 Iterating a page yields every item of it and of each following page, re-requesting with ``cursor=next_cursor``

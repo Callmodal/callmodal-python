@@ -1,4 +1,4 @@
-"""SSE decoding and Last-Event-ID resume (specs/26 §2.2, §9; specs/19 §9)."""
+"""SSE decoding and Last-Event-ID resume."""
 
 from __future__ import annotations
 

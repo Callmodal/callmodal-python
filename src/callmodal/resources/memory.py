@@ -1,4 +1,4 @@
-"""``client.memory`` and ``client.contacts``: cross-channel memory and contacts (specs/26 §2.2; specs/20)."""
+"""``client.memory`` and ``client.contacts``: cross-channel memory and contacts."""
 
 from __future__ import annotations
 
@@ -184,7 +184,7 @@ class Memory(SyncResource):
 
     @operation("memory_context")
     def context(self, memory_id: str, *, timeout: Timeout = None) -> MemoryContext:
-        """The prompt block a call would get (specs/20 §2.4), dates in the org's timezone."""
+        """The prompt block a call would get, dates in the org's timezone."""
         return self._call(_memory_context(memory_id), timeout=timeout)
 
     @operation("memory_disable")
@@ -283,7 +283,7 @@ class AsyncMemory(AsyncResource):
 
     @operation("memory_context")
     async def context(self, memory_id: str, *, timeout: Timeout = None) -> MemoryContext:
-        """The prompt block a call would get (specs/20 §2.4), dates in the org's timezone."""
+        """The prompt block a call would get, dates in the org's timezone."""
         return await self._call(_memory_context(memory_id), timeout=timeout)
 
     @operation("memory_disable")

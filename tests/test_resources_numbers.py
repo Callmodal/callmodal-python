@@ -1,4 +1,4 @@
-"""``client.numbers`` and ``client.accounts`` (specs/26 §2.2; specs/07): queries, aliases, quoted numbers."""
+"""``client.numbers`` and ``client.accounts``: queries, aliases, quoted numbers."""
 
 from __future__ import annotations
 

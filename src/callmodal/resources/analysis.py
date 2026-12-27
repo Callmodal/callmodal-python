@@ -1,5 +1,4 @@
-"""``client.analysis``: post-call analysis set-up — dispositions, citation schemas and evals (specs/26 §2.2;
-specs/17).
+"""``client.analysis``: post-call analysis set-up — dispositions, citation schemas and evals.
 """
 
 from __future__ import annotations

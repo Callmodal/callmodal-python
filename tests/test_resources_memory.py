@@ -1,4 +1,4 @@
-"""``client.memory``, ``client.contacts`` and ``client.calls.memory_changes`` (specs/26 §2.2; specs/16)."""
+"""``client.memory``, ``client.contacts`` and ``client.calls.memory_changes``."""
 
 from __future__ import annotations
 

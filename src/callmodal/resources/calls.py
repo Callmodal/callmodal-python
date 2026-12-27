@@ -1,4 +1,4 @@
-"""``client.calls``: send, list, inspect, control and stream calls (specs/26 §2.2; specs/05, specs/19 §9)."""
+"""``client.calls``: send, list, inspect, control and stream calls."""
 
 from __future__ import annotations
 
@@ -186,7 +186,7 @@ class Calls(SyncResource):
 
     @operation("calls_get")
     def get(self, call_id: str, *, timeout: Timeout = None) -> CallObject:
-        """The Call Object (specs/19 §3)."""
+        """The Call Object."""
         return self._call(_get(call_id), timeout=timeout)
 
     @operation("calls_analyze")
@@ -308,7 +308,7 @@ class AsyncCalls(AsyncResource):
 
     @operation("calls_get")
     async def get(self, call_id: str, *, timeout: Timeout = None) -> CallObject:
-        """The Call Object (specs/19 §3)."""
+        """The Call Object."""
         return await self._call(_get(call_id), timeout=timeout)
 
     @operation("calls_analyze")

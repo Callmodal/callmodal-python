@@ -1,4 +1,4 @@
-"""Retries, backoff, and request headers shared by the sync and async clients (specs/26 §2.2).
+"""Retries, backoff, and request headers shared by the sync and async clients.
 
 Retried: connection errors and timeouts, 408, 409 with code ``IDEMPOTENCY_IN_PROGRESS``, 429 (honouring
 ``Retry-After`` up to 60 s), 500, 502, 503, 504. Backoff is ``0.5 s x 2^n`` with full jitter, capped at 8 s.
@@ -33,7 +33,7 @@ __all__ = [
 IDEMPOTENCY_IN_PROGRESS = "IDEMPOTENCY_IN_PROGRESS"
 RETRYABLE_STATUSES = frozenset({408, 429, 500, 502, 503, 504})
 _CONFLICT = 409
-# A longer (or non-finite) Retry-After falls back to the backoff, as in the TypeScript SDK (specs/26 §3).
+# A longer (or non-finite) Retry-After falls back to the backoff, as in the TypeScript SDK.
 MAX_RETRY_AFTER_SECONDS = 60.0
 
 
@@ -114,7 +114,7 @@ _ENVELOPE_KEYS = frozenset({"data", "errors", "pagination", "meta", "request_id"
 
 
 def unwrap_envelope(body: Any) -> Any:
-    """``body["data"]`` of an envelope response (specs/31 §1); any other body unchanged."""
+    """``body["data"]`` of an envelope response; any other body unchanged."""
     if isinstance(body, dict) and "data" in body and set(body) <= _ENVELOPE_KEYS:
         return body["data"]
     return body

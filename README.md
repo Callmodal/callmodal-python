@@ -1,8 +1,12 @@
 # callmodal — the CallModal Python SDK
 
-Typed sync and asyncio clients for the CallModal REST API (Python 3.10–3.13). Every one of the 340 operations of
-the public OpenAPI document has one method on `CallModal` and one on `AsyncCallModal`; request and response models
-are pydantic v2 classes generated from the same document (`callmodal.models`).
+> **CallModal isn't open for sign-ups yet**, so API keys and calls aren't available. These are early releases.
+> [Join the waitlist](https://callmodal.com/waitlist) and we'll email you when it opens.
+
+Place AI phone calls and manage agents, pathways, numbers, SMS and webhooks from Python, with typed sync and
+asyncio clients for the CallModal REST API (Python 3.10–3.13). Every one of the 340 operations of the public
+OpenAPI document has one method on `CallModal` and one on `AsyncCallModal`; request and response models are
+pydantic v2 classes generated from the same document (`callmodal.models`).
 
 ## Install
 
@@ -36,9 +40,12 @@ with CallModal() as client:  # reads CALLMODAL_API_KEY and CALLMODAL_BASE_URL
     print(call.status.value, call.summary)
 ```
 
-Runnable scripts for the main flows (send a call, stream its live events with asyncio, run a batch, test a pathway
-in chat, build and search a knowledge base, receive webhooks, paginate) are in the package's `examples/` folder in
-the source repository and in the source distribution.
+Next:
+
+- [Python SDK guide](https://docs.callmodal.com/sdks/python/)
+- [Runnable scripts](https://github.com/Callmodal/callmodal-python/tree/main/examples) for the main flows: send a
+  call, stream its live events with asyncio, run a batch, test a pathway in chat, build and search a knowledge
+  base, receive webhooks, paginate. They are also in the source distribution.
 
 ## Client
 
@@ -398,3 +405,12 @@ The package ships `py.typed`: results are typed pydantic models, and mypy and py
 keyword arguments the server validates, so a misspelt field is a `BadRequestError`, not a type error.
 `callmodal.__version__` is the installed version. The package follows semantic versioning, independently of the API
 version; while it is below 1.0, a minor release may contain breaking changes.
+
+## Help and contributing
+
+- Documentation: <https://docs.callmodal.com>
+- Questions: open an issue, or write to support@callmodal.com
+- Security: please don't open a public issue; write to security@callmodal.com
+
+This repository is generated from CallModal's platform repository, so a pull request here is applied there and
+arrives with the next sync.

@@ -1,4 +1,4 @@
-"""``client.widgets`` (specs/26 §2.2; specs/18): management, threads and the visitor API's own headers."""
+"""``client.widgets``: management, threads and the visitor API's own headers."""
 
 from __future__ import annotations
 

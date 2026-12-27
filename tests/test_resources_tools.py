@@ -1,4 +1,4 @@
-"""``client.tools`` behaviour (specs/26 §2.2; specs/14) and the shared request helpers."""
+"""``client.tools`` behaviour and the shared request helpers."""
 
 from __future__ import annotations
 

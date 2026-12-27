@@ -1,4 +1,4 @@
-"""``client.personas``: versioned personas (specs/26 §2.2; specs/12)."""
+"""``client.personas``: versioned personas."""
 
 from __future__ import annotations
 

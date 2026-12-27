@@ -1,4 +1,4 @@
-"""CallModal Python SDK (specs/26 §2): sync and async clients, typed errors, models, webhook helpers."""
+"""CallModal Python SDK: sync and async clients, typed errors, models, webhook helpers."""
 
 from . import models, resources, webhooks
 from ._client import AsyncCallModal, CallModal

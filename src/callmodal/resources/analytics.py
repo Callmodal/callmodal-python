@@ -1,4 +1,4 @@
-"""``client.analytics``: call and spend analytics over a time window (specs/26 §2.2; specs/22)."""
+"""``client.analytics``: call and spend analytics over a time window."""
 
 from __future__ import annotations
 

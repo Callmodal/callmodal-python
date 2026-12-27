@@ -1,4 +1,4 @@
-"""``client.voices``: the voice library, cloning, settings and speech synthesis (specs/26 §2.2; specs/15)."""
+"""``client.voices``: the voice library, cloning, settings and speech synthesis."""
 
 from __future__ import annotations
 

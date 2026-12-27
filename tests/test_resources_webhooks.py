@@ -1,4 +1,4 @@
-"""``client.webhooks`` (specs/26 §2.2; specs/19): the org event stream, endpoints and deliveries."""
+"""``client.webhooks``: the org event stream, endpoints and deliveries."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""``client.tools``: custom tools the agent can call (specs/26 §2.2; specs/14)."""
+"""``client.tools``: custom tools the agent can call."""
 
 from __future__ import annotations
 

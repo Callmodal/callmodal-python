@@ -1,4 +1,4 @@
-"""Typed SDK errors (specs/26 §2.2) parsed from both API error envelopes (specs/31 §1).
+"""Typed SDK errors parsed from both API error envelopes.
 
 The legacy envelope is ``{"status": "error", "message": ..., "errors": [{"error", "message", "field"}]}``;
 the envelope format is ``{"data": null, "errors": [...]}``. Both carry machine codes in ``errors[].error``.

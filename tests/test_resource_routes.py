@@ -1,4 +1,4 @@
-"""Each covered SDK method sends its documented method and path and returns its documented type (specs/26 §8).
+"""Each covered SDK method sends its documented method and path and returns its documented type.
 
 The fake API answers every request with the operation's 2xx OpenAPI example, so a method that parses into the
 wrong model, reads the wrong envelope or calls the wrong route fails here.

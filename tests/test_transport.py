@@ -1,4 +1,4 @@
-"""Retries, backoff, and Retry-After handling of both clients (specs/26 §2.2, §9)."""
+"""Retries, backoff, and Retry-After handling of both clients."""
 
 from __future__ import annotations
 

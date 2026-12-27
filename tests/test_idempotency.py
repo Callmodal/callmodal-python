@@ -1,4 +1,4 @@
-"""Idempotency keys, default headers, env defaults, response decoding (specs/26 §2.2)."""
+"""Idempotency keys, default headers, env defaults, response decoding."""
 
 from __future__ import annotations
 

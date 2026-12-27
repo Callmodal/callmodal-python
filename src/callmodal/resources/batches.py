@@ -1,4 +1,4 @@
-"""``client.batches``: v1 and v2 batch campaigns, CSV uploads, logs (specs/26 §2.2; specs/11)."""
+"""``client.batches``: v1 and v2 batch campaigns, CSV uploads, logs."""
 
 from __future__ import annotations
 

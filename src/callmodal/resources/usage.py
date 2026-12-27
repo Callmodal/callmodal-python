@@ -1,4 +1,4 @@
-"""``client.usage``: metered usage and finished calls per day (specs/26 §2.2; specs/21)."""
+"""``client.usage``: metered usage and finished calls per day."""
 
 from __future__ import annotations
 

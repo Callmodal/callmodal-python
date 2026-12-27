@@ -1,4 +1,4 @@
-"""``client.voices`` (specs/26 §2.2; specs/09): cloning forms, audio bytes, settings and samples."""
+"""``client.voices``: cloning forms, audio bytes, settings and samples."""
 
 from __future__ import annotations
 

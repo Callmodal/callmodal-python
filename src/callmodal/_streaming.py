@@ -1,4 +1,4 @@
-"""Server-sent events (specs/19 §9) with ``Last-Event-ID`` resume (specs/26 §2.2).
+"""Server-sent events with ``Last-Event-ID`` resume.
 
 :class:`SSEDecoder` follows the WHATWG event-stream parsing rules: lines end in CRLF, LF or CR; ``:``
 lines are comments; ``data`` lines join with ``\\n``; a blank line dispatches; an event left unterminated
@@ -7,7 +7,7 @@ seen event id, and give up after ``max_retries`` consecutive failures (a receive
 A clean server close ends iteration.
 
 :class:`CallEventStream` / :class:`AsyncCallEventStream` type the per-call stream of ``client.calls.events``:
-each frame's data is the specs/19 §5 ``compat-live`` body and its event name the event type.
+each frame's data is the ``compat-live`` body and its event name the event type.
 """
 
 from __future__ import annotations
@@ -242,7 +242,7 @@ class AsyncEventStream:
 
 
 class CallLiveEvent(LiveEventWebhook):
-    """One live call event: the ``compat-live`` body (specs/19 §5) plus ``type``, the SSE event name."""
+    """One live call event: the ``compat-live`` body plus ``type``, the SSE event name."""
 
     type: str
 
@@ -290,7 +290,7 @@ def _org_event(event: ServerSentEvent) -> EnvelopeEventWebhook:
 
 
 class OrgEventStream:
-    """Iterate the org's new events (:class:`EnvelopeEventWebhook`, specs/19 §7) from
+    """Iterate the org's new events (:class:`EnvelopeEventWebhook`) from
     ``GET /v1/events/stream``; resumes with ``Last-Event-ID`` after a drop.
     """
 

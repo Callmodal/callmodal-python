@@ -1,4 +1,4 @@
-"""``client.knowledge`` (specs/26 §2.2; specs/15): multipart uploads with plain-text fields, pages, search."""
+"""``client.knowledge``: multipart uploads with plain-text fields, pages, search."""
 
 from __future__ import annotations
 

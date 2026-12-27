@@ -1,4 +1,4 @@
-"""Hand-written resource classes, one module per tag (specs/26 §2.1), attached to the clients."""
+"""Hand-written resource classes, one module per tag, attached to the clients."""
 
 from .accounts import Accounts, AsyncAccounts
 from .agents import (

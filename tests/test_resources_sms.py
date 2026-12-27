@@ -1,4 +1,4 @@
-"""``client.sms`` (specs/26 §2.2; specs/17): sending, conversations, 10DLC and toll-free verification."""
+"""``client.sms``: sending, conversations, 10DLC and toll-free verification."""
 
 from __future__ import annotations
 

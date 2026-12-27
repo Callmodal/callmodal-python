@@ -1,4 +1,4 @@
-"""OpenAPI helpers of the SDK contract tests (specs/26 §8): operations by tag, bound methods, examples."""
+"""OpenAPI helpers of the SDK contract tests: operations by tag, bound methods, examples."""
 
 from __future__ import annotations
 
@@ -89,7 +89,7 @@ def ops_of_tags(tags: frozenset[str]) -> dict[str, Operation]:
     return {key: op for key, op in operations().items() if op.tag in tags}
 
 
-# Every tag of the public document: the SDK resources cover the whole of ``paths`` (specs/26 §8).
+# Every tag of the public document: the SDK resources cover the whole of ``paths``.
 COVERED_TAGS = frozenset(op.tag for op in operations().values())
 
 
