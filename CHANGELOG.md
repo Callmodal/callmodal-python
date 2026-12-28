@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.1 (unreleased)
+## 0.1.1 (2026-12-28)
 
 - New sub-namespaces, each with sync and async methods: `pathways.templates`, `pathways.builder`,
   `org.integrations`, `numbers.sip_trunks` and `sms.whatsapp`. The SDK now covers all 340 operations of the public
